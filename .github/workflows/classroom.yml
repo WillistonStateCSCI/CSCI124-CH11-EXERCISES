@@ -79,11 +79,68 @@ jobs:
         comparison-method: contains
         timeout: 10
         max-score: 2
+    - name: CH11EX04 Test 1
+      id: ch11ex04-test-1
+      uses: classroom-resources/autograding-io-grader@v1
+      with:
+        test-name: CH11EX04 Test 1
+        setup-command: g++ CH11EX04/*.cpp -o CH11EX04/ex04test
+        command: "./CH11EX04/ex04test"
+        input: |-
+          0.5
+          2
+          2.50
+          0
+        expected-output: |-
+          Milk shipping cost: $111.21
+          Milk container paint cost: $0.00
+        comparison-method: contains
+        timeout: 10
+        max-score: 2
+    - name: CH11EX04 Test 2
+      id: ch11ex04-test-2
+      uses: classroom-resources/autograding-io-grader@v1
+      with:
+        test-name: CH11EX04 Test 2
+        setup-command: g++ CH11EX04/*.cpp -o CH11EX04/ex04test
+        command: "./CH11EX04/ex04test"
+        input: |-
+          0.5
+          2
+          0
+          3.50
+        expected-output: |-
+          Milk shipping cost: $0.00
+          Milk container paint cost: $27.49
+        comparison-method: contains
+        timeout: 10
+        max-score: 2
+    - name: CH11EX04 Test 3
+      id: ch11ex04-test-3
+      uses: classroom-resources/autograding-io-grader@v1
+      with:
+        test-name: CH11EX04 Test 3
+        setup-command: g++ CH11EX04/*.cpp -o CH11EX04/ex04test
+        command: "./CH11EX04/ex04test"
+        input: |-
+          1
+          2
+          3.50
+          4.50
+        expected-output: |-
+          Milk shipping cost: $622.79
+          Milk container paint cost: $84.82
+        comparison-method: contains
+        timeout: 10
+        max-score: 2
     - name: Autograding Reporter
       uses: classroom-resources/autograding-grading-reporter@v1
       env:
         CH11EX02-TEST-1_RESULTS: "${{steps.ch11ex02-test-1.outputs.result}}"
         CH11EX02-TEST-2_RESULTS: "${{steps.ch11ex02-test-2.outputs.result}}"
         CH11EX02-TEST-3_RESULTS: "${{steps.ch11ex02-test-3.outputs.result}}"
+        CH11EX04-TEST-1_RESULTS: "${{steps.ch11ex04-test-1.outputs.result}}"
+        CH11EX04-TEST-2_RESULTS: "${{steps.ch11ex04-test-2.outputs.result}}"
+        CH11EX04-TEST-3_RESULTS: "${{steps.ch11ex04-test-3.outputs.result}}"
       with:
-        runners: ch11ex02-test-1,ch11ex02-test-2,ch11ex02-test-3
+        runners: ch11ex02-test-1,ch11ex02-test-2,ch11ex02-test-3,ch11ex04-test-1,ch11ex04-test-2,ch11ex04-test-3
