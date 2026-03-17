@@ -34,7 +34,7 @@ jobs:
           this is not a leap year
         comparison-method: contains
         timeout: 10
-        max-score: 2
+        max-score: 1
     - name: CH11EX02 Test 2
       id: ch11ex02-test-2
       uses: classroom-resources/autograding-io-grader@v1
@@ -56,7 +56,7 @@ jobs:
           this is not a leap year
         comparison-method: contains
         timeout: 10
-        max-score: 2
+        max-score: 1
     - name: CH11EX02 Test 3
       id: ch11ex02-test-3
       uses: classroom-resources/autograding-io-grader@v1
@@ -78,7 +78,7 @@ jobs:
           this is a leap year
         comparison-method: contains
         timeout: 10
-        max-score: 2
+        max-score: 1
     - name: CH11EX04 Test 1
       id: ch11ex04-test-1
       uses: classroom-resources/autograding-io-grader@v1
@@ -96,7 +96,7 @@ jobs:
           Milk container paint cost: $0.00
         comparison-method: contains
         timeout: 10
-        max-score: 2
+        max-score: 1
     - name: CH11EX04 Test 2
       id: ch11ex04-test-2
       uses: classroom-resources/autograding-io-grader@v1
@@ -114,7 +114,7 @@ jobs:
           Milk container paint cost: $27.49
         comparison-method: contains
         timeout: 10
-        max-score: 2
+        max-score: 1
     - name: CH11EX04 Test 3
       id: ch11ex04-test-3
       uses: classroom-resources/autograding-io-grader@v1
@@ -132,7 +132,70 @@ jobs:
           Milk container paint cost: $84.82
         comparison-method: contains
         timeout: 10
-        max-score: 2
+        max-score: 1
+    - name: CH11EX06 Test 1
+      id: ch11ex06-test-1
+      uses: classroom-resources/autograding-io-grader@v1
+      with:
+        test-name: CH11EX06 Test 1
+        setup-command: g++ CH11EX06/*.cpp -o CH11EX06/ex06test
+        command: "./CH11EX06/ex06test"
+        input: 03 14 2015
+        expected-output: |-
+          Date: 3-14-15
+          The month is 3.
+          The day is 14.
+          The year is 15.
+
+          This is not a leap year
+          There are 31 days in this month.
+          73 days have passed this year.
+          292 days are left in this year.
+        comparison-method: contains
+        timeout: 10
+        max-score: 1
+    - name: CH11EX06 Test 2
+      id: ch11ex06-test-2
+      uses: classroom-resources/autograding-io-grader@v1
+      with:
+        test-name: CH11EX06 Test 2
+        setup-command: g++ CH11EX06/*.cpp -o CH11EX06/ex06test
+        command: "./CH11EX06/ex06test"
+        input: 12 31 1999
+        expected-output: |-
+          Date: 12-31-1999
+          The month is 12.
+          The day is 31.
+          The year is 1999.
+
+          This is not a leap year
+          There are 31 days in this month.
+          365 days have passed this year.
+          0 days are left in this year.
+        comparison-method: contains
+        timeout: 10
+        max-score: 1
+    - name: CH11EX06 Test 3
+      id: ch11ex06-test-3
+      uses: classroom-resources/autograding-io-grader@v1
+      with:
+        test-name: CH11EX06 Test 3
+        setup-command: g++ CH11EX06/*.cpp -o CH11EX06/ex06test
+        command: "./CH11EX06/ex06test"
+        input: 02 29 2028
+        expected-output: |-
+          Date: 2-29-2028
+          The month is 2.
+          The day is 29.
+          The year is 2028.
+
+          This is a leap year
+          There are 29 days in this month.
+          60 days have passed this year.
+          306 days are left in this year.
+        comparison-method: contains
+        timeout: 10
+        max-score: 1
     - name: Autograding Reporter
       uses: classroom-resources/autograding-grading-reporter@v1
       env:
@@ -142,5 +205,8 @@ jobs:
         CH11EX04-TEST-1_RESULTS: "${{steps.ch11ex04-test-1.outputs.result}}"
         CH11EX04-TEST-2_RESULTS: "${{steps.ch11ex04-test-2.outputs.result}}"
         CH11EX04-TEST-3_RESULTS: "${{steps.ch11ex04-test-3.outputs.result}}"
+        CH11EX06-TEST-1_RESULTS: "${{steps.ch11ex06-test-1.outputs.result}}"
+        CH11EX06-TEST-2_RESULTS: "${{steps.ch11ex06-test-2.outputs.result}}"
+        CH11EX06-TEST-3_RESULTS: "${{steps.ch11ex06-test-3.outputs.result}}"
       with:
-        runners: ch11ex02-test-1,ch11ex02-test-2,ch11ex02-test-3,ch11ex04-test-1,ch11ex04-test-2,ch11ex04-test-3
+        runners: ch11ex02-test-1,ch11ex02-test-2,ch11ex02-test-3,ch11ex04-test-1,ch11ex04-test-2,ch11ex04-test-3,ch11ex06-test-1,ch11ex06-test-2,ch11ex06-test-3
